@@ -1,0 +1,63 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      //Definição de variaveis
+      Scanner entrada =new Scanner(System.in);
+      double distancia;
+      double consumo;
+      double litros;
+      double fatorDeEmissao;
+      double emissao;
+      String combustivel;
+      int opcao;
+
+      //Entrada de Dados de combustivel e sua Emissão 
+      System.out.println("---Calculadora de Viagem");
+      System.out.println("Vamos calcular o impacto ambiental da sua viagem.");
+      System.out.println("Escolha o combustivel utilizado: ");
+      System.out.println("[1] Diesel");
+      System.out.println("[2] Biodiesel");
+      System.out.println("Digite sua escolha");
+      opcao = entrada.nextInt();
+      if(opcao == 1) {
+        combustivel = "Diesel";
+        fatorDeEmissao = 2.6;
+      }
+      else{
+        combustivel = "Biodiesel";
+        fatorDeEmissao = 0.8;
+      }
+
+      // Dados da viagem
+      System.out.println("-------------------");
+      System.out.println("DADOS DA VIAGEM");
+      System.out.println("-------------------");
+      System.out.println("Qual a distancia da viagem? (Km): ");
+      distancia = entrada.nextDouble();
+      System.out.println("Qual o consumo gasto na viagem? (Km/L): ");
+      consumo = entrada.nextDouble();
+
+      //Calcula a quantidade de combustivel gasto
+      litros = distancia / consumo;
+
+      //Calcula a emissão de CO2
+      emissao = litros * fatorDeEmissao;
+
+      //Saida de Dados
+      System.out.println("-------------------");
+      System.out.println("RESULTADO");
+      System.out.println("-------------------");
+
+      System.out.println("Combustivel: " + combustivel);
+
+      System.out.println("Distancia: " + distancia + " km");
+
+      System.out.println("Consumo: " + consumo + " Km/L");
+      System.out.println("Combustivel utilizado: " + litros + " litros");
+      System.out.println("Emissão de CO2: " + emissao + " kg");
+      System.out.println("-------------------");
+      System.out.println("Obrigado por Utilizar esse Simulador");
+      System.out.println("-------------------");
+    }
+}

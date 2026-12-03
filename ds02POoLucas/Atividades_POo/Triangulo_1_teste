@@ -1,0 +1,23 @@
+import java.util.Scanner;
+
+public class Main {
+  public static void main(String[] args) {
+    // Entrada de dados e valores pelo Usuario
+    Scanner scanner = new Scanner(System.in);
+
+    //Entrada de dados pelo usuario
+    System.out.print("Digite o valor da base do triangulo isosceles: ");
+    double valorDigitado = scanner.nextDouble();
+    System.out.print("Digite o valor da altura do triangulo isosceles: ");
+    double valorDigitado2 = scanner.nextDouble();
+    
+    //Calculo da área (base * altura)
+    double area = (valorDigitado * valorDigitado2) /2;
+    
+    //Saída de resultado
+    System.out.println("---Dados do triangulo isosceles---");
+    System.out.println("Valor da base: " + valorDigitado);
+    System.out.println("Valor da altura do triangulo isosceles: " + valorDigitado2);
+    System.out.println("Valor da area: " + area);
+  }
+}

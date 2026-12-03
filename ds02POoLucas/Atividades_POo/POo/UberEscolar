@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner entrada =new Scanner(System.in);
+       //Definição de variaveis
+       double valorKm;
+       double valorPAluno;
+       double kmRodado;
+       double totRodado;
+       double valorTot;
+       int numAlunos;
+
+       //Entrada de dados pelo motorista
+       System.out.println("---Uber Escolar---");
+       System.out.println("--Bem vindo ao Uber Escolar, vamos calcular o gasto da viagem e dividi-lá pelos alunos.--");
+       System.out.println("Digite a qantidade de quilometros(Km) rodados na viagem: ");
+       kmRodado = entrada.nextDouble();
+       System.out.println("Digite a quantidade de alunos no Uber: ");
+       numAlunos = entrada.nextInt();
+       
+       //Calculos de gastos por Km
+       valorKm = kmRodado * 2.50;
+       totRodado = valorKm + 4.00;
+       //valor dividido para os alunos
+       valorPAluno = totRodado / numAlunos;
+
+       //Saída de Dados
+       System.out.println("------------------");
+       System.out.println("RESULTADO");
+       System.out.println("------------------");
+       System.out.printf("Quilometros rodados(Km): --------> %.2f Km%n" , kmRodado);
+       System.out.printf("Valor por Km: --------> R$ 2.50%n");
+       System.out.printf("Alunos no Uber: --------> %d%n" , numAlunos);
+       System.out.printf("TOTAL: --------> R$ %.2f%n" , totRodado);
+       System.out.printf("Valor por Aluno: --------> R$ %.2f%n" , valorPAluno);
+       System.out.println("------------------");
+       System.out.println("Obrigado por Utilizar o Uber Escolar Do Kazin!!");
+       System.out.println("------------------");
+
+    }
+}

@@ -1,0 +1,68 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner entrada =new Scanner(System.in);
+       //Definição de variaveis
+       double valorCafe;
+       double valorSalgado;
+       int cafeqnt;
+       int salgadoqnt;
+       double subTotal;
+       double total;
+       int opcao;
+       int totalItens;
+       
+       //Entrada de Dados pelo Usuário
+      System.out.println("---Cafeteria só Regresso---");
+      System.out.println("Seja bem vindo a cafeteria só regresso, temos café normal e expresso. Indo em direção ao sucesso!");
+      System.out.println("[1] Café Expresso");
+      System.out.println("[2] Café Normal(Coado)");
+      System.out.println("Digite sua escolha");
+      opcao = entrada.nextInt();
+      System.out.print("Escolha a quantidade de café(em xícaras): --------> ");
+      cafeqnt = entrada.nextInt();
+      System.out.println("[1] Pão de Queijo Mineiro");
+      System.out.println("[2] Coxinhas");
+      System.out.println("Digite sua escolha");
+      opcao = entrada.nextInt();
+      System.out.print("Escolha a quantidade de salgados: --------> ");
+      salgadoqnt = entrada.nextInt();
+      //Cálculo da quantidade total do combo
+      //Calculando o valor de cada produto
+      valorCafe = cafeqnt * 6;
+      valorSalgado = salgadoqnt * 8;
+
+      //Calculando o sub total
+      subTotal = valorCafe + valorSalgado;
+
+      //Adicionando a taxa fixa(3.50)
+      total = subTotal + 3.50;
+
+      //Calculando o total de itens 
+      totalItens = cafeqnt + salgadoqnt;
+
+      //Aplicando o desconto para mais de 3 itens
+      if  (totalItens > 3) {
+        total = total - 5.00;
+      }
+
+      //Saída de dados
+      System.out.println("-------------------");
+      System.out.println("RESUMO DO PEDIDO");
+      System.out.println("-------------------");
+      System.out.printf("Café(s): --------> %d%n" , cafeqnt);
+      System.out.printf("Salgados: --------> %d%n" , salgadoqnt);
+      System.out.printf("Total de itens: --------> %d%n" , totalItens);
+
+      System.out.printf("Subtotal: --------> R$ %.2f%n" , subTotal);
+      System.out.printf("Taxa de Balcão: --------> R$ 3,50%n");
+      if (totalItens > 3) {
+        System.out.printf("Desconto Combo: --------> R$ 5,00%n");
+      }
+      System.out.println("-------------------");
+      System.out.printf("TOTAL: --------> R$ %.2f%n" , total);
+      System.out.println("Obrigado pela preferência! Volte Sempre!!!");
+      System.out.println("-------------------");
+    }
+}

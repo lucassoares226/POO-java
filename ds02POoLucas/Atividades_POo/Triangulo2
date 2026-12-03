@@ -1,0 +1,21 @@
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    // 1. Definição de valores
+    double valor1 = 8.5;
+    double valor2 = 7.0;
+    double valor3 = 12.5;
+    double valor4 = 3.9;
+
+    // 2. Operações matematicas
+    double soma = valor1 + valor2 + valor3 + valor4;
+    double media = soma /4;
+    // 3. Exiibição de resultados
+    System.out.println("A soma dos valores é: " +soma);
+    System.out.println("A média dos valores é: " +media);
+  
+  
+  
+  }
+    }

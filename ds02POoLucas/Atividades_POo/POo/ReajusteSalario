@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner entrada =new Scanner(System.in);
+      //Entrada de variaveis
+      double percentual;
+      double salarioAtual;
+      double salarioFinal;
+      double aumento;
+      //Entrada de Dados
+      System.out.println("------------------");
+      System.out.println("Bem Vindo");
+      System.out.println("------------------");
+      System.out.println("Vamos calcular seu reajuste de salário.");
+      System.out.println("Reajuste Salarial ");
+      System.out.print("Digite o salario atual: ----------->R$ ");
+      salarioAtual = entrada.nextDouble();
+      System.out.print("Digite a porcentagem de aumento: -----------> " + "%");
+      percentual = entrada.nextDouble();
+
+      // Calcula o valor do aumento
+      aumento = salarioAtual * percentual / 100;
+
+      //Aplica o aumento e depois desconta os 50.00
+      salarioFinal = salarioAtual + aumento - 50;
+      //Saida de Dados
+      System.out.println("------------------");
+      System.out.println("---RESULTADO---");
+      System.out.println("------------------");
+      System.out.println("Salario atual: -----------> R$  " + salarioAtual);
+      System.out.printf("Percentual de aumento: -----------> %.2f%%\n " , percentual);
+      System.out.printf("Aumento: -----------> R$ %.2f%n" , aumento);
+      System.out.printf("Desconto: ------------> R$ 50.00\n");
+      System.out.printf("Novo Salário:------------> R$ %.2f%n" , salarioFinal);
+      
+
+    
+      
+
+    }
+}

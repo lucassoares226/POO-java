@@ -1,0 +1,28 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      
+      Scanner entrada = new Scanner(System.in);
+      
+      int [][] notas = {
+        {8, 9, 7},
+        {5, 6, 4}
+      };
+      System.out.println("Notas dos alunos: ");
+
+      for (int i = 0; i < notas.length; i++) {
+        System.out.print("Aluno " + ( i + 1) +" : " );
+      }
+      for (int c = 0; c < notas[1].length; c++) {
+        System.out.print(notas[1][c] + " ");
+      }
+      System.out.println();
+      
+
+
+
+
+    }
+}

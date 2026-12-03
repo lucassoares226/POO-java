@@ -1,0 +1,19 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+    Scanner entrada = new Scanner(System.in);
+    System.out.print("Digite o nome do aluno: ");
+    String nome = entrada.nextLine();
+    System.out.print("Digite o primeiro peso (kg): ");
+    double peso1 = entrada.nextDouble();
+
+     System.out.print("Digite o segundo peso (kg): ");
+     double peso2 = entrada.nextDouble();
+     double media = (peso1 + peso2) /2;
+
+      System.out.println("Aluno: " + nome);
+       System.out.println("Média de peso é: " + media + "kg");
+       entrada.close();
+    }
+}

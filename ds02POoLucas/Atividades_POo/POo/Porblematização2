@@ -1,0 +1,19 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+    Scanner leitor = new Scanner(System.in);
+    System.out.print("Digite o nome do produto: ");
+    String nomeProduto = leitor.nextLine();
+    System.out.print("Digite o preço de custo: R$ ");
+    double precoCusto = leitor.nextDouble();
+
+     System.out.print("Digite o valor de Frete: R$ ");
+     double frete = leitor.nextDouble();
+     double precoFinal = precoCusto + frete;
+
+      System.out.println("Produto: " + nomeProduto);
+       System.out.println("O preço final foi de: R$ " + precoFinal);
+       leitor.close();
+    }
+}

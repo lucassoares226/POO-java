@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+      //Declaração de variaveis e Scanner
+      Scanner entrada =new Scanner(System.in);
+      double conta;
+      double taxa;
+      double total;
+      int pessoas = 3;
+      int valorPorPessoa;
+      double sobra;
+
+      //Entrada de Dados + Calculos 
+      System.out.println("Hamburgueria Dom Romeu");
+      System.out.println("Seja Bem Vindo a Hamburgueria Dom Romeu!");
+      System.out.println("Insira o valor da conta: R$ ");
+      conta = entrada.nextDouble();
+      taxa = conta * 0.10;
+      total = conta + taxa;
+
+      valorPorPessoa = (int) (total / pessoas);
+      sobra = total -(valorPorPessoa * pessoas);
+
+      // Saida de Dados 
+      System.out.println("-----------------");
+      System.out.println("--CONTA DO RESTAURANTE--");
+      System.out.println("-----------------");
+      System.out.println("Valor da conta total: R$ " + total);
+      System.out.println("Valor pago por cada um dos três: R$ " + valorPorPessoa);
+      System.out.println("O que sobrou(sobra) para o garçom: R$ " + sobra);
+      System.out.println("-----------------");
+      System.out.println("--Muito obrigado por comer em nosso estabelecimento!!--");
+      System.out.println("-----------------");
+    }
+}
