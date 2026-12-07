@@ -1,0 +1,157 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner entrada =new Scanner(System.in);
+
+        //Variaveis do login
+        String usuario;
+        String senha;
+        int tentativas = 0;
+        boolean acesso = false;
+
+        System.out.println("==================================");
+        System.out.println("      Sistema Acadêmico");
+        System.out.println("==================================");
+
+        //Login do professor
+        while (acesso == false) {
+
+            System.out.print("Digite seu usuario: ");
+            usuario = entrada.nextLine().trim();
+
+            System.out.print("Digite sua senha: ");
+            senha = entrada.nextLine().trim();
+
+            if (usuario.equals("professor") && senha.equals("12345")) {
+
+                System.out.println("\nACESSO PERMITIDO!");
+                acesso = true;
+
+            } else {
+
+                tentativas++;
+
+                System.out.println("\nACESSO NEGADO!");
+                System.out.println("Tentativas restantes: " + (3 - tentativas));
+
+                //Bloqueio de acesso
+                if (tentativas == 3) {
+
+                    System.out.println("\nSISTEMA BLOQUEADO!");
+                    System.out.println("Aguarde 10 segundos para tentar novamente.");
+
+                    try {
+                        Thread.sleep(10000);
+                    } catch (InterruptedException e) {
+                        System.out.println("Erro durante o bloqueio.");
+                    }
+
+                    tentativas = 0;
+
+                    System.out.println("\nBloqueio encerrado. Tente novamente.");
+                }
+            }
+        }
+
+        //Vetores dos alunos
+        String[] nomes = new String[3];
+        double[] notas = new double[3];
+        char[] presencas = new char[3];
+
+        //Cadastro dos tres alunos
+        for (int i = 0; i < 3; i++) {
+
+            System.out.println("\n=====Cadastro do aluno " + (i + 1) + " =====");
+
+            System.out.print("Nome do aluno: ");
+            nomes[i] = entrada.nextLine();
+
+            // Validacao da presenca
+            String resposta;
+
+            do {
+                System.out.print("Presenca (S/N): ");
+                resposta = entrada.nextLine().trim().toUpperCase();
+
+                if (!resposta.equals("S") && !resposta.equals("N")) {
+                    System.out.println("Digite apenas S ou N!");
+                }
+
+            } while (!resposta.equals("S") && !resposta.equals("N"));
+
+            presencas[i] = resposta.charAt(0);
+
+            //Leitura e validacao da nota
+            notas[i] = lerNota(entrada);
+        }
+
+        //Relatorio academico
+        System.out.println("\n==================================");
+        System.out.println("       RELATORIO ACADEMICO");
+        System.out.println("==================================");
+
+        for (int i = 0; i < 3; i++) {
+
+            System.out.println("\nAluno: " + nomes[i]);
+            System.out.println("Nota: " + notas[i]);
+
+            if (presencas[i] == 'S') {
+                System.out.println("Presenca: Presente");
+            } else {
+                System.out.println("Presenca: Ausente");
+            }
+
+            if (notas[i] >= 7 && presencas[i] == 'S') {
+                System.out.println("Situacao: APROVADO");
+            } else {
+                System.out.println("Situacao: ATENCAO");
+            }
+        }
+
+        //Encerramento
+        System.out.println("\n==================================");
+        System.out.println("      Encerramento do Sistema");
+        System.out.println("==================================");
+
+        System.out.println("Professor, seus registros foram realizados.");
+        System.out.println("Obrigado por utilizar o sistema!");
+        System.out.println("Ate a proxima!");
+
+        entrada.close();
+    }
+
+    // Metodo para ler e validar a nota
+    public static double lerNota(Scanner entrada) {
+
+        double nota = -1;
+        boolean valida = false;
+
+        do {
+
+            System.out.print("Digite a nota (0 a 10): ");
+
+            String valor = entrada.nextLine().trim().replace(',', '.');
+
+            try {
+
+                nota = Double.parseDouble(valor);
+
+                if (nota >= 0 && nota <= 10) {
+                    valida = true;
+                } else {
+                    System.out.println("A nota deve estar entre 0 e 10!");
+                }
+
+            } catch (NumberFormatException e) {
+
+                System.out.println("Digite um numero valido!");
+            }
+
+        } while (valida == false);
+
+        return nota;
+    }
+}
