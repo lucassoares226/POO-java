@@ -1,0 +1,5 @@
+package estoque;
+
+class estoque {
+
+}
